@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { format, parseISO, isBefore, startOfDay } from 'date-fns';
+import { format, parseISO, isBefore, startOfDay, differenceInCalendarDays } from 'date-fns';
 import type { Order, Product, OrderItem } from '../../types';
 import styles from './OrdersPanel.module.css';
 
@@ -9,6 +9,19 @@ interface OrdersPanelProps {
   onAddOrder: (order: Omit<Order, 'id' | 'createdAt'>) => void;
   onUpdateOrder: (id: string, updates: Partial<Order>) => void;
   onDeleteOrder: (id: string) => void;
+}
+
+function formatRelativeDate(dateStr: string): string {
+  const date = parseISO(dateStr);
+  const today = startOfDay(new Date());
+  const diff = differenceInCalendarDays(date, today);
+  
+  if (diff < -1) return `${Math.abs(diff)} days ago`;
+  if (diff === -1) return 'Yesterday';
+  if (diff === 0) return 'Today';
+  if (diff === 1) return 'Tomorrow';
+  if (diff <= 7) return `In ${diff} days`;
+  return format(date, 'MMM d');
 }
 
 export function OrdersPanel({
@@ -89,7 +102,6 @@ export function OrdersPanel({
 
   const getProductById = (id: string) => products.find(p => p.id === id);
 
-  // Sort orders: pending first (by due date), then completed
   const sortedOrders = [...orders].sort((a, b) => {
     if (a.status === 'completed' && b.status !== 'completed') return 1;
     if (a.status !== 'completed' && b.status === 'completed') return -1;
@@ -181,6 +193,7 @@ export function OrdersPanel({
                       className={styles.itemRow}
                       style={{ '--product-color': product.color } as React.CSSProperties}
                     >
+                      <span className={styles.itemColorDot} />
                       <span className={styles.itemName}>{product.name}</span>
                       <div className={styles.itemQtyInput}>
                         <button
@@ -188,7 +201,7 @@ export function OrdersPanel({
                           className={styles.qtyButton}
                           onClick={() => updateItemQuantity(item.productId, Math.max(1, item.quantity - 1))}
                         >
-                          −
+                          -
                         </button>
                         <input
                           type="number"
@@ -229,6 +242,7 @@ export function OrdersPanel({
                         style={{ '--product-color': product.color } as React.CSSProperties}
                         onClick={() => addItemToOrder(product.id)}
                       >
+                        <span className={styles.productButtonDot} />
                         {product.name}
                       </button>
                     ))
@@ -254,7 +268,6 @@ export function OrdersPanel({
 
         {sortedOrders.length === 0 && !isAdding && (
           <div className={styles.empty}>
-            <div className={styles.emptyIcon}>📋</div>
             <h3 className={styles.emptyTitle}>No orders yet</h3>
             <p className={styles.emptyText}>
               Create your first order to see it on the production calendar
@@ -262,29 +275,63 @@ export function OrdersPanel({
           </div>
         )}
 
-        <div className={styles.orderList}>
-          {sortedOrders.map((order) => {
-            const status = getOrderStatus(order);
+        {/* ─── Table-like order list ─── */}
+        {sortedOrders.length > 0 && (
+          <div className={styles.table}>
+            <div className={styles.tableHeader}>
+              <span className={styles.colStatus} />
+              <span className={styles.colCustomer}>Customer</span>
+              <span className={styles.colItems}>Items</span>
+              <span className={styles.colDue}>Due</span>
+              <span className={styles.colActions} />
+            </div>
             
-            return (
-              <div
-                key={order.id}
-                className={`${styles.orderCard} ${styles[status]}`}
-              >
-                <div className={styles.orderHeader}>
-                  <div className={styles.orderInfo}>
-                    <h3 className={styles.orderCustomer}>{order.customerName}</h3>
-                    <div className={styles.orderMeta}>
-                      <span className={styles.orderDate}>
-                        Due: {format(parseISO(order.dueDate), 'EEE, MMM d')}
-                      </span>
-                      <span className={`${styles.statusBadge} ${styles[status]}`}>
-                        {status === 'overdue' ? 'Overdue' : status === 'completed' ? 'Completed' : 'Pending'}
-                      </span>
-                    </div>
+            {sortedOrders.map((order) => {
+              const status = getOrderStatus(order);
+              
+              return (
+                <div
+                  key={order.id}
+                  className={`${styles.tableRow} ${styles[status]}`}
+                >
+                  <span className={styles.colStatus}>
+                    <span className={`${styles.statusDot} ${styles[`dot_${status}`]}`} />
+                  </span>
+                  
+                  <div className={styles.colCustomer}>
+                    <span className={styles.customerName}>{order.customerName}</span>
+                    {order.notes && (
+                      <span className={styles.orderNotes}>{order.notes}</span>
+                    )}
                   </div>
-                  <div className={styles.orderActions}>
-                    {status !== 'completed' && (
+                  
+                  <div className={styles.colItems}>
+                    {order.items.map((item) => {
+                      const product = getProductById(item.productId);
+                      return product ? (
+                        <span
+                          key={item.productId}
+                          className={styles.itemPill}
+                          style={{ '--product-color': product.color } as React.CSSProperties}
+                        >
+                          <span className={styles.pillDot} />
+                          {product.name} ×{item.quantity}
+                        </span>
+                      ) : null;
+                    })}
+                  </div>
+                  
+                  <div className={styles.colDue}>
+                    <span className={`${styles.dueDate} ${status === 'overdue' ? styles.dueDateOverdue : ''}`}>
+                      {formatRelativeDate(order.dueDate)}
+                    </span>
+                    <span className={styles.dueDateFull}>
+                      {format(parseISO(order.dueDate), 'MMM d')}
+                    </span>
+                  </div>
+                  
+                  <div className={styles.colActions}>
+                    {status !== 'completed' ? (
                       <button
                         className={styles.completeButton}
                         onClick={() => onUpdateOrder(order.id, { status: 'completed' })}
@@ -294,8 +341,7 @@ export function OrdersPanel({
                           <polyline points="20,6 9,17 4,12"/>
                         </svg>
                       </button>
-                    )}
-                    {status === 'completed' && (
+                    ) : (
                       <button
                         className={styles.reopenButton}
                         onClick={() => onUpdateOrder(order.id, { status: 'pending' })}
@@ -329,31 +375,10 @@ export function OrdersPanel({
                     </button>
                   </div>
                 </div>
-
-                {order.notes && (
-                  <p className={styles.orderNotes}>{order.notes}</p>
-                )}
-
-                <div className={styles.orderItems}>
-                  {order.items.map((item) => {
-                    const product = getProductById(item.productId);
-                    return product ? (
-                      <div
-                        key={item.productId}
-                        className={styles.orderItem}
-                        style={{ '--product-color': product.color } as React.CSSProperties}
-                      >
-                        <span className={styles.itemDot} />
-                        <span className={styles.itemProductName}>{product.name}</span>
-                        <span className={styles.itemProductQty}>×{item.quantity}</span>
-                      </div>
-                    ) : null;
-                  })}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

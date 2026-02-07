@@ -12,8 +12,16 @@ interface ProductsPanelProps {
 }
 
 const COLORS = [
-  '#F59E0B', '#EF4444', '#EC4899', '#8B5CF6', '#3B82F6',
-  '#06B6D4', '#10B981', '#84CC16', '#F97316', '#6366F1',
+  '#C4632A',  // terracotta
+  '#8B7355',  // warm brown
+  '#6B8E5A',  // sage green
+  '#B8860B',  // dark goldenrod
+  '#8B6F8E',  // muted plum
+  '#5B7F95',  // dusty blue
+  '#CD853F',  // peru/wheat
+  '#A0522D',  // sienna
+  '#708090',  // slate gray
+  '#9B7653',  // light walnut
 ];
 
 export function ProductsPanel({
@@ -279,66 +287,65 @@ export function ProductsPanel({
               className={styles.productCard}
               style={{ '--product-color': product.color } as React.CSSProperties}
             >
-              <div className={styles.productHeader}>
-                <div className={styles.productInfo}>
-                  <h3 className={styles.productName}>{product.name}</h3>
-                  {product.description && (
-                    <p className={styles.productDesc}>{product.description}</p>
-                  )}
+              <div className={styles.colorBar} />
+              <div className={styles.cardBody}>
+                <div className={styles.productHeader}>
+                  <div className={styles.productInfo}>
+                    <h3 className={styles.productName}>{product.name}</h3>
+                    {product.description && (
+                      <p className={styles.productDesc}>{product.description}</p>
+                    )}
+                  </div>
+                  <div className={styles.productActions}>
+                    <button
+                      className={styles.iconButton}
+                      onClick={() => startEdit(product)}
+                      title="Edit"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                      </svg>
+                    </button>
+                    <button
+                      className={styles.iconButton}
+                      onClick={() => onDeleteProduct(product.id)}
+                      title="Delete"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <polyline points="3,6 5,6 21,6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                      </svg>
+                    </button>
+                  </div>
                 </div>
-                <div className={styles.productActions}>
-                  <button
-                    className={styles.iconButton}
-                    onClick={() => startEdit(product)}
-                    title="Edit"
-                  >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                    </svg>
-                  </button>
-                  <button
-                    className={styles.iconButton}
-                    onClick={() => onDeleteProduct(product.id)}
-                    title="Delete"
-                  >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <polyline points="3,6 5,6 21,6"/>
-                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                    </svg>
-                  </button>
+                
+                <div className={styles.productMeta}>
+                  <span className={styles.metaItem}>
+                    {product.prepDays} day{product.prepDays !== 1 ? 's' : ''} prep
+                  </span>
+                  <span className={styles.metaDivider} />
+                  <span className={styles.metaItem}>
+                    {product.materials.length} ingredient{product.materials.length !== 1 ? 's' : ''}
+                  </span>
                 </div>
-              </div>
-              
-              <div className={styles.productMeta}>
-                <span className={styles.metaItem}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="10"/>
-                    <polyline points="12,6 12,12 16,14"/>
-                  </svg>
-                  {product.prepDays} day{product.prepDays !== 1 ? 's' : ''} prep
-                </span>
-                <span className={styles.metaItem}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-                    <line x1="3" y1="6" x2="21" y2="6"/>
-                  </svg>
-                  {product.materials.length} ingredient{product.materials.length !== 1 ? 's' : ''}
-                </span>
-              </div>
 
-              {product.materials.length > 0 && (
-                <div className={styles.productIngredients}>
-                  {product.materials.map((pm) => {
-                    const material = getMaterialById(pm.materialId);
-                    return material ? (
-                      <span key={pm.materialId} className={styles.ingredientTag}>
-                        {pm.quantity} {material.unit} {material.name}
-                      </span>
-                    ) : null;
-                  })}
-                </div>
-              )}
+                {product.materials.length > 0 && (
+                  <ul className={styles.ingredientList}>
+                    {product.materials.map((pm) => {
+                      const material = getMaterialById(pm.materialId);
+                      return material ? (
+                        <li key={pm.materialId} className={styles.ingredientItem}>
+                          <span className={styles.ingredientName}>{material.name}</span>
+                          <span className={styles.ingredientQty}>
+                            {pm.quantity} {material.unit}
+                          </span>
+                        </li>
+                      ) : null;
+                    })}
+                  </ul>
+                )}
+              </div>
             </div>
           ))}
         </div>

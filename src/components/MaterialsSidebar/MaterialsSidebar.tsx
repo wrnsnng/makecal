@@ -17,7 +17,7 @@ export function MaterialsSidebar({ materialNeeds, weekStart }: MaterialsSidebarP
   return (
     <aside className={styles.sidebar}>
       <header className={styles.header}>
-        <h2 className={styles.title}>Shopping List</h2>
+        <h2 className={styles.title}>Materials</h2>
         <span className={styles.subtitle}>
           {format(weekStart, 'MMM d')} – {format(weekEnd, 'd')}
         </span>
@@ -26,10 +26,9 @@ export function MaterialsSidebar({ materialNeeds, weekStart }: MaterialsSidebarP
       <div className={styles.content}>
         {!hasNeeds && (
           <div className={styles.empty}>
-            <div className={styles.emptyIcon}>🛒</div>
             <p className={styles.emptyTitle}>No materials needed</p>
             <p className={styles.emptyText}>
-              Add orders to see what materials you'll need for the week
+              Add orders to see what you'll need this week
             </p>
           </div>
         )}
@@ -46,8 +45,8 @@ export function MaterialsSidebar({ materialNeeds, weekStart }: MaterialsSidebarP
                 </div>
                 <div className={styles.breakdown}>
                   {need.breakdown.map((b, i) => (
-                    <span key={i} className={styles.breakdownItem}>
-                      {b.productName} ({formatQuantity(b.quantity, need.material.unit)})
+                    <span key={i} className={styles.pill}>
+                      {b.productName}
                     </span>
                   ))}
                 </div>

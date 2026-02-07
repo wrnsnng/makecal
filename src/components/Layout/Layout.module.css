@@ -1,83 +1,101 @@
 .layout {
   display: flex;
+  flex-direction: column;
   height: 100%;
   background: var(--bg-primary);
 }
 
-.sidebar {
-  width: 220px;
-  background: var(--bg-secondary);
-  border-right: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-4);
-}
-
-.logo {
+/* ─── Top Bar ─── */
+.topBar {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  margin-bottom: var(--space-6);
+  height: 52px;
+  padding: 0 var(--space-6);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.logoArea {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-right: var(--space-10);
 }
 
 .logoIcon {
-  font-size: 24px;
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
 }
 
 .logoText {
-  font-size: var(--text-xl);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: var(--text-lg);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
 }
 
-.nav {
+/* ─── Tabs ─── */
+.tabs {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: var(--space-1);
   flex: 1;
 }
 
-.navItem {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  color: var(--text-secondary);
+.tab {
+  position: relative;
+  padding: var(--space-2) var(--space-4);
   font-size: var(--text-sm);
   font-weight: 500;
-  transition: all var(--transition-fast);
-  text-align: left;
+  color: var(--text-tertiary);
+  border-radius: var(--radius-md);
+  transition: color var(--transition-default), background var(--transition-default);
 }
 
-.navItem:hover {
+.tab:hover {
+  color: var(--text-primary);
   background: var(--bg-hover);
+}
+
+.tabActive {
   color: var(--text-primary);
 }
 
-.navItem.active {
-  background: var(--bg-tertiary);
-  color: var(--text-primary);
+.tabActive::after {
+  content: '';
+  position: absolute;
+  bottom: -14px; /* aligns with the bottom border of topBar */
+  left: var(--space-4);
+  right: var(--space-4);
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
 }
 
-.navIcon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
+/* ─── Actions ─── */
+.actions {
+  margin-left: auto;
 }
 
-.footer {
-  padding: var(--space-3);
-  border-top: 1px solid var(--border-subtle);
-  margin-top: auto;
-}
-
-.version {
+.resetButton {
+  padding: var(--space-1) var(--space-3);
   font-size: var(--text-xs);
-  color: var(--text-muted);
+  font-weight: 500;
+  color: var(--text-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-default);
 }
 
+.resetButton:hover {
+  color: var(--text-secondary);
+  border-color: var(--border-default);
+  background: var(--bg-hover);
+}
+
+/* ─── Main Content ─── */
 .main {
   flex: 1;
   display: flex;

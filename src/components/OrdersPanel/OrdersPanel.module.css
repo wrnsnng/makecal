@@ -9,20 +9,22 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--space-6);
+  padding: var(--space-6) var(--space-8);
   border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
 }
 
 .title {
-  font-size: var(--text-2xl);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: var(--text-3xl);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
 }
 
 .subtitle {
   font-size: var(--text-sm);
   color: var(--text-secondary);
-  margin-top: var(--space-1);
+  margin-top: 2px;
 }
 
 .addButton {
@@ -30,16 +32,16 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
-  background: var(--accent-blue);
+  background: var(--accent);
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
   font-weight: 500;
   color: white;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-default);
 }
 
 .addButton:hover {
-  background: var(--accent-blue-hover);
+  background: var(--accent-hover);
 }
 
 .addButton svg {
@@ -50,27 +52,23 @@
 .content {
   flex: 1;
   overflow-y: auto;
-  padding: var(--space-6);
+  padding: var(--space-6) var(--space-8);
 }
 
+/* ─── Empty State ─── */
 .empty {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--space-12);
+  padding: var(--space-16);
   text-align: center;
 }
 
-.emptyIcon {
-  font-size: 48px;
-  margin-bottom: var(--space-4);
-  opacity: 0.5;
-}
-
 .emptyTitle {
-  font-size: var(--text-lg);
+  font-size: var(--text-xl);
   font-weight: 600;
+  color: var(--text-primary);
   margin-bottom: var(--space-2);
 }
 
@@ -80,17 +78,20 @@
   max-width: 280px;
 }
 
+/* ─── Form ─── */
 .form {
-  background: var(--bg-secondary);
+  background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-xl);
   padding: var(--space-6);
   margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-sm);
 }
 
 .formTitle {
-  font-size: var(--text-lg);
+  font-size: var(--text-xl);
   font-weight: 600;
+  letter-spacing: -0.02em;
   margin-bottom: var(--space-5);
 }
 
@@ -115,19 +116,20 @@
 .input {
   width: 100%;
   padding: var(--space-2) var(--space-3);
-  background: var(--bg-tertiary);
+  background: var(--bg-primary);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
+  color: var(--text-primary);
   transition: border-color var(--transition-fast);
 }
 
 .input:focus {
-  border-color: var(--accent-blue);
+  border-color: var(--accent);
 }
 
 .input[type="date"] {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 .noItems {
@@ -149,15 +151,23 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-3);
-  background: var(--bg-tertiary);
+  background: var(--bg-primary);
   border-radius: var(--radius-md);
-  border-left: 3px solid var(--product-color);
+}
+
+.itemColorDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--product-color);
+  flex-shrink: 0;
 }
 
 .itemName {
   flex: 1;
   font-size: var(--text-sm);
   font-weight: 500;
+  color: var(--text-primary);
 }
 
 .itemQtyInput {
@@ -172,7 +182,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-sm);
   font-size: var(--text-lg);
@@ -189,11 +199,12 @@
 .itemQtyInput input {
   width: 48px;
   padding: var(--space-1);
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-sm);
   font-size: var(--text-sm);
   text-align: center;
+  color: var(--text-primary);
 }
 
 .removeButton {
@@ -209,8 +220,8 @@
 }
 
 .removeButton:hover {
-  background: var(--accent-red);
-  color: white;
+  background: var(--color-danger-light);
+  color: var(--color-danger);
 }
 
 .productSelector {
@@ -232,20 +243,30 @@
 }
 
 .productButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   padding: var(--space-1) var(--space-3);
-  background: var(--bg-tertiary);
+  background: var(--bg-primary);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
   font-size: var(--text-xs);
   font-weight: 500;
   color: var(--text-secondary);
   transition: all var(--transition-fast);
-  border-left: 3px solid var(--product-color);
 }
 
 .productButton:hover {
   background: var(--bg-hover);
   color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.productButtonDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--product-color);
 }
 
 .formActions {
@@ -259,11 +280,12 @@
 
 .cancelButton {
   padding: var(--space-2) var(--space-4);
-  background: var(--bg-tertiary);
+  background: var(--bg-primary);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
   font-weight: 500;
+  color: var(--text-primary);
   transition: all var(--transition-fast);
 }
 
@@ -273,206 +295,242 @@
 
 .submitButton {
   padding: var(--space-2) var(--space-5);
-  background: var(--accent-blue);
+  background: var(--accent);
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
   font-weight: 500;
   color: white;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-default);
 }
 
 .submitButton:hover:not(:disabled) {
-  background: var(--accent-blue-hover);
+  background: var(--accent-hover);
 }
 
 .submitButton:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
-.orderList {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.orderCard {
-  background: var(--bg-secondary);
+/* ─── Table-like Order List ─── */
+.table {
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
-  padding: var(--space-5);
-  transition: border-color var(--transition-fast);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
 }
 
-.orderCard:hover {
-  border-color: var(--border-default);
-}
-
-.orderCard.completed {
-  opacity: 0.6;
-}
-
-.orderCard.overdue {
-  border-color: var(--accent-red);
-  background: rgba(239, 68, 68, 0.05);
-}
-
-.orderHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: var(--space-3);
-}
-
-.orderInfo {
-  flex: 1;
-}
-
-.orderCustomer {
-  font-size: var(--text-base);
-  font-weight: 600;
-}
-
-.orderMeta {
-  display: flex;
+.tableHeader {
+  display: grid;
+  grid-template-columns: 28px 1.5fr 2fr 120px 100px;
   align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-1);
-}
-
-.orderDate {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-}
-
-.statusBadge {
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
   font-size: var(--text-xs);
   font-weight: 500;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-.statusBadge.pending {
-  background: rgba(59, 130, 246, 0.15);
-  color: var(--accent-blue);
+.tableRow {
+  display: grid;
+  grid-template-columns: 28px 1.5fr 2fr 120px 100px;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background var(--transition-fast);
 }
 
-.statusBadge.overdue {
-  background: rgba(239, 68, 68, 0.15);
-  color: var(--accent-red);
+.tableRow:last-child {
+  border-bottom: none;
 }
 
-.statusBadge.completed {
-  background: rgba(34, 197, 94, 0.15);
-  color: var(--accent-green);
+.tableRow:hover {
+  background: var(--bg-hover);
 }
 
-.orderActions {
+.tableRow.completed {
+  opacity: 0.5;
+}
+
+.tableRow.overdue {
+  background: var(--color-danger-light);
+}
+
+.tableRow.overdue:hover {
+  background: rgba(184, 66, 51, 0.1);
+}
+
+/* ─── Status Dot ─── */
+.colStatus {
   display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot_pending {
+  background: var(--color-warning);
+}
+
+.dot_overdue {
+  background: var(--color-danger);
+}
+
+.dot_completed {
+  background: var(--color-success);
+}
+
+/* ─── Customer Column ─── */
+.colCustomer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.customerName {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.orderNotes {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Items Column ─── */
+.colItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.itemPill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  background: var(--bg-primary);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.pillDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--product-color);
+  flex-shrink: 0;
+}
+
+/* ─── Due Date Column ─── */
+.colDue {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.dueDate {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.dueDateOverdue {
+  color: var(--color-danger);
+}
+
+.dueDateFull {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ─── Actions Column ─── */
+.colActions {
+  display: flex;
+  justify-content: flex-end;
   gap: var(--space-1);
 }
 
 .iconButton {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-tertiary);
+  color: var(--text-muted);
   border-radius: var(--radius-md);
   transition: all var(--transition-fast);
 }
 
 .iconButton:hover {
-  background: var(--bg-hover);
-  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-secondary);
 }
 
 .iconButton svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .completeButton {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-green);
+  color: var(--color-success);
   border-radius: var(--radius-md);
   transition: all var(--transition-fast);
 }
 
 .completeButton:hover {
-  background: var(--accent-green);
-  color: white;
+  background: var(--color-success-light);
 }
 
 .completeButton svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .reopenButton {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-tertiary);
+  color: var(--text-muted);
   border-radius: var(--radius-md);
   transition: all var(--transition-fast);
 }
 
 .reopenButton:hover {
-  background: var(--bg-hover);
-  color: var(--text-primary);
+  background: var(--bg-active);
+  color: var(--text-secondary);
 }
 
 .reopenButton svg {
-  width: 16px;
-  height: 16px;
-}
-
-.orderNotes {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-  font-style: italic;
-  margin-bottom: var(--space-3);
-  padding-left: var(--space-3);
-  border-left: 2px solid var(--border-default);
-}
-
-.orderItems {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.orderItem {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  background: var(--bg-tertiary);
-  border-radius: var(--radius-md);
-}
-
-.itemDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--product-color);
-}
-
-.itemProductName {
-  font-size: var(--text-sm);
-  color: var(--text-primary);
-}
-
-.itemProductQty {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--text-secondary);
+  width: 14px;
+  height: 14px;
 }

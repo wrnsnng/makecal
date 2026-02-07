@@ -47,7 +47,7 @@ const sampleProducts: Product[] = [
     id: PRODUCT_IDS.sourdough,
     name: 'Sourdough Loaf',
     description: 'Traditional sourdough bread',
-    color: '#F59E0B',
+    color: '#C4632A',
     prepDays: 2,
     materials: [
       { materialId: 'flour', quantity: 0.5 },
@@ -59,7 +59,7 @@ const sampleProducts: Product[] = [
     id: PRODUCT_IDS.croissant,
     name: 'Chocolate Croissant',
     description: 'Buttery croissant with chocolate',
-    color: '#8B5CF6',
+    color: '#8B7355',
     prepDays: 1,
     materials: [
       { materialId: 'flour', quantity: 0.15 },
@@ -73,7 +73,7 @@ const sampleProducts: Product[] = [
     id: PRODUCT_IDS.cake,
     name: 'Vanilla Cake',
     description: '8-inch celebration cake',
-    color: '#EC4899',
+    color: '#6B8E5A',
     prepDays: 1,
     materials: [
       { materialId: 'flour', quantity: 0.3 },

@@ -25,7 +25,6 @@ export function Calendar({
   const handleNextWeek = () => onWeekChange(getNextWeek(selectedWeek));
   const handleToday = () => onWeekChange(startOfDay(new Date()));
 
-  // Group tasks by product for each day
   const groupTasksByProduct = (tasks: ProductionTask[]) => {
     const grouped = new Map<string, { product: ProductionTask['product']; tasks: ProductionTask[] }>();
     
@@ -51,30 +50,27 @@ export function Calendar({
   return (
     <div className={styles.calendar}>
       <header className={styles.header}>
-        <div className={styles.headerLeft}>
-          <h1 className={styles.title}>Production Calendar</h1>
-          <span className={styles.weekLabel}>
-            {format(weekDays[0], 'MMM d')} – {format(weekDays[6], 'MMM d, yyyy')}
-          </span>
-        </div>
+        <button className={styles.todayButton} onClick={handleToday}>
+          Today
+        </button>
         
-        <div className={styles.headerRight}>
-          <button className={styles.todayButton} onClick={handleToday}>
-            Today
+        <div className={styles.weekNav}>
+          <button className={styles.navButton} onClick={handlePrevWeek} aria-label="Previous week">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <polyline points="15,18 9,12 15,6"/>
+            </svg>
           </button>
-          <div className={styles.navButtons}>
-            <button className={styles.navButton} onClick={handlePrevWeek}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <polyline points="15,18 9,12 15,6"/>
-              </svg>
-            </button>
-            <button className={styles.navButton} onClick={handleNextWeek}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <polyline points="9,18 15,12 9,6"/>
-              </svg>
-            </button>
-          </div>
+          <h2 className={styles.weekLabel}>
+            {format(weekDays[0], 'MMM d')} – {format(weekDays[6], 'd, yyyy')}
+          </h2>
+          <button className={styles.navButton} onClick={handleNextWeek} aria-label="Next week">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <polyline points="9,18 15,12 9,6"/>
+            </svg>
+          </button>
         </div>
+
+        <div className={styles.headerSpacer} />
       </header>
 
       <div className={styles.grid}>
@@ -100,7 +96,7 @@ export function Calendar({
               <div className={styles.dayContent}>
                 {groupedTasks.length === 0 && (
                   <div className={styles.emptyDay}>
-                    <span className={styles.emptyText}>No production</span>
+                    <span className={styles.emptyDash}>&mdash;</span>
                   </div>
                 )}
                 
@@ -118,7 +114,7 @@ export function Calendar({
                     >
                       <div className={styles.productHeader}>
                         <span className={styles.productName}>{product.name}</span>
-                        <span className={styles.productQuantity}>×{totalQuantity}</span>
+                        <span className={styles.productQuantity}>{totalQuantity}</span>
                       </div>
                       
                       <div className={styles.ordersList}>
@@ -140,7 +136,7 @@ export function Calendar({
                                 )}
                               </span>
                               <span className={styles.orderCustomer}>{task.customerName}</span>
-                              <span className={styles.orderQty}>×{task.orderItem.quantity}</span>
+                              <span className={styles.orderQty}>{task.orderItem.quantity}</span>
                             </button>
                           );
                         })}
